@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MK Finds</title>
+<link rel="shortcut icon" href="images/MkLogo2.jpeg" type="image/x-icon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Anton&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,600;1,700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a href="#" class="logo">
+    <img src="Images/MkLogo2.jpeg" alt="MK Finds" onerror="this.src='https://placehold.co/120x120/1A3A5A/FFFFFF?text=MK+Finds'">
+    <span>MK Finds</span>
+  </a>
+  <nav class="main-nav">
+    <a href="#shop">Shop</a>
+    <a href="#about" onclick="showCard('about')">About Us</a>
+    <a href="#contact" onclick="showCard('contact')">Contact</a>
+  </nav>
+  <div class="top-actions">
+    <button class="cart-btn" id="openCart">Cart <span id="cartCount">0</span></button>
+    <button class="top-stockist" id="openAdminBtn">Admin</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="carousel">
+    <div class="card left"><img src="https://images.unsplash.com/photo-1541643600914-78b084683601?w=600" alt="Perfume"></div>
+    <div class="card center"><img src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?w=600" alt="Beauty"></div>
+    <div class="card right"><img src="https://images.unsplash.com/photo-1512496015851-a90fb38ba796?w=600" alt="Accessories"></div>
+  </div>
+  <div class="hero-text">
+    <h1><span class="line1">Little luxuries.</span><br><span class="line2">Handpicked for you.</span></h1>
+    <p class="hero-sub">Captivating fragrances, reliable beauty essentials and standout hair accessories — delivered to your door anywhere in South Africa.</p>
+    <div class="hero-btns">
+      <a href="#shop" class="btn-dark">Shop</a>
+      <a href="https://wa.me/27688289347?text=Hi%20MK%20Finds!%20I%20want%20to%20order" target="_blank" class="btn-outline">WhatsApp Us</a>
+    </div>
+  </div>
+</section>
+
+<div class="marquee"><div class="marquee-track">
+  <span>Beauty</span><span>Fragrance</span><span>Accessories</span>
+  <span>Beauty</span><span>Fragrance</span><span>Accessories</span>
+  <span>Beauty</span><span>Fragrance</span><span>Accessories</span>
+  <span>Beauty</span><span>Fragrance</span><span>Accessories</span>
+  <span>Beauty</span><span>Fragrance</span><span>Accessories</span>
+  <span>Beauty</span><span>Fragrance</span><span>Accessories</span>
+</div></div>
+
+<section class="shop" id="shop">
+  <h2><span class="line1">Pick It.</span><br><span class="line2">Checkout.</span></h2>
+  <p class="shop-sub">Every piece is handpicked for quality, style and affordability. From R120, with nationwide delivery.</p>
+  <div class="filters">
+    <button class="filter active" data-filter="all">All</button>
+    <button class="filter" data-filter="perfume">Perfume</button>
+    <button class="filter" data-filter="beauty">Beauty</button>
+    <button class="filter" data-filter="accessories">Accessories</button>
+  </div>
+  <div class="grid" id="productGrid"></div>
+  <p class="no-result" id="noResult" hidden>No products in this category yet.</p>
+</section>
+
+<div class="cart-overlay" id="cartOverlay"></div>
+<aside class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h2>Your Bag</h2><button class="close-btn" id="closeCart">Close</button></div>
+  <div class="cart-body" id="cartItems"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><strong id="cartTotal">R0</strong></div>
+    <p class="courier-msg" id="courierMsg">Add details at checkout to complete order.</p>
+    <button class="whatsapp-btn" id="checkoutBtn">Checkout</button>
+    <button class="empty-btn" id="emptyCart">Empty the cart</button>
+  </div>
+</aside>
+
+<div class="modal" id="checkoutModal">
+  <div class="modal-box">
+    <h2>Checkout</h2>
+    <input id="custName" placeholder="Full Name">
+    <input id="custPhone" placeholder="Phone Number">
+    <select id="deliveryMethod" onchange="toggleAddress()">
+      <option value="Pickup">Pickup</option>
+      <option value="Courier">Courier</option>
+    </select>
+    <input id="custAddress" placeholder="Delivery Address - only if Courier" style="display:none;">
+    <p id="deliveryNote" style="font-size:15px;color:#8B5A2B;margin:4px 0;">Pickup: We will WhatsApp you pickup details.</p>
+    <button class="whatsapp-btn" onclick="placeOrder()">Place Order &amp; Send WhatsApp</button>
+    <button class="empty-btn" onclick="closeCheckout()">Cancel</button>
+    <p id="orderMsg"></p>
+  </div>
+</div>
+
+<div class="track-bar" id="track">
+  <h3>Track Your Order</h3>
+  <input id="trackPhone" placeholder="Enter your phone number">
+  <input id="trackCode" placeholder="Or enter MK Code e.g. MK1234">
+  <button onclick="trackOrder()">Track</button>
+  <p id="trackResult"></p>
+</div>
+
+<div id="adminModal" class="modal">
+  <div class="modal-box admin-box">
+    <div style="display:flex;justify-content:flex-end;padding:12px 12px 0"><button class="close-btn" onclick="closeAdmin()">✕ Close</button></div>
+    <div id="loginForm" class="login-box">
+      <h3>MK FINDS ADMIN</h3>
+      <label>Username</label><input id="adminUser" placeholder="admin">
+      <label>Password</label><input id="adminPass" type="password" placeholder="••••">
+      <p id="loginMsg" class="error"></p>
+      <button class="btn-black full" onclick="adminLogin()">Login</button>
+    </div>
+    <div id="adminDash" style="display:none">
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('add', this)">+ Add Stock</button>
+        <button class="tab" onclick="switchTab('products', this)">Products</button>
+        <button class="tab" onclick="switchTab('orders', this)">Orders Table</button>
+        <button class="tab" onclick="logoutAdmin()" style="margin-left:auto">Logout</button>
+      </div>
+      <div class="admin-wrap">
+        <div id="tab-add" class="admin-card">
+          <h3>Add Stock</h3>
+          <label>Name *</label><input id="newName" placeholder="Velvet Rose Perfume">
+          <label>Category *</label>
+          <select id="newCat"><option value="perfume">Perfume</option><option value="beauty">Beauty</option><option value="accessories">Accessories</option></select>
+          <label>Price R *</label><input id="newPrice" type="number" placeholder="350">
+          <label>Or Paste Image Link (optional)</label><input id="newImg" placeholder="https://...">
+          <label>Upload 5 Pictures</label>
+          <div class="upload-grid">
+            <label class="upload-box"><input type="file" accept="image/*" hidden onchange="handleImg(this,0)"><span id="up0">+ Pic 1 *</span><img id="prev0" class="prev"></label>
+            <label class="upload-box"><input type="file" accept="image/*" hidden onchange="handleImg(this,1)"><span id="up1">+ Pic 2</span><img id="prev1" class="prev"></label>
+            <label class="upload-box"><input type="file" accept="image/*" hidden onchange="handleImg(this,2)"><span id="up2">+ Pic 3</span><img id="prev2" class="prev"></label>
+            <label class="upload-box"><input type="file" accept="image/*" hidden onchange="handleImg(this,3)"><span id="up3">+ Pic 4</span><img id="prev3" class="prev"></label>
+            <label class="upload-box"><input type="file" accept="image/*" hidden onchange="handleImg(this,4)"><span id="up4">+ Pic 5</span><img id="prev4" class="prev"></label>
+          </div>
+          <button class="btn-black full" onclick="addProduct()">Publish Product</button>
+        </div>
+        <div id="tab-products" class="admin-card hidden"><div id="adminProducts"></div></div>
+        <div id="tab-orders" class="admin-card hidden">
+          <div style="overflow:auto"><table class="order-table"><thead><tr><th>MK Code</th><th>Name</th><th>Phone</th><th>Address</th><th>Items</th><th>Total</th><th>Status</th><th>Delivery</th><th>Date</th><th>X</th></tr></thead><tbody id="adminOrders"></tbody></table></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="end-section" id="about-contact">
+  <h2><span class="line1">Get To Know</span><br><span class="line2">MK Finds.</span></h2>
+  <p class="end-sub">Tap a button to see more.</p>
+  <div class="end-btns">
+    <button class="end-btn dark" id="aboutBtn" onclick="showCard('about')">About Us</button>
+    <button class="end-btn brown" id="contactBtn" onclick="showCard('contact')">Contact</button>
+  </div>
+  <div class="info-card" id="about" style="display:none;">
+    <button class="info-close" onclick="hideCard('about')">✕</button>
+    <span class="info-label">About Us</span>
+    <h3>MK Finds</h3>
+    <p>Founded by two passionate entrepreneurs in South Africa, MK Finds was born from a shared love for the small details that elevate everyday confidence. What started as a simple idea between two friends—hunting down captivating fragrances, reliable beauty essentials, and standout hair accessories—quickly grew into a curated online shopping destination. At MK Finds, we believe you shouldn’t have to search endlessly to find pieces that make you feel polished and put-together. Every scent, beauty staple, and accessory in our store is thoughtfully selected with quality, style, and affordability in mind, delivered straight to your doorstep anywhere in South Africa.</p>
+    <p><b>Our Vision:</b> To become South Africa’s favourite go-to online boutique for everyday beauty, signature fragrances, and stylish accessories—empowering customers to express their unique charm effortlessly.</p>
+    <p><b>Our Mission:</b> To curate a delightful, high-quality, and accessible collection of fragrances, beauty products, and hair accessories, backed by warm customer care and a seamless online shopping experience from click to delivery.</p>
+    <div class="info-stats">
+      <div><b>6+</b><span>Starter Products</span></div>
+      <div><b>9</b><span>Provinces</span></div>
+      <div><b>R120+</b><span>From Price</span></div>
+    </div>
+    <a href="#shop" class="stock-btn solid" onclick="hideCard('about')">Shop</a>
+  </div>
+  <div class="info-card brown-card" id="contact" style="display:none;">
+    <button class="info-close" onclick="hideCard('contact')">✕</button>
+    <span class="info-label">Contact</span>
+    <h3>Order Now</h3>
+    <p class="contact-line">📱 <b>WhatsApp:</b> 068 828 9347</p>
+    <p class="contact-line">🚚 <b>Delivery:</b> Pickup OR Courier</p>
+    <p class="contact-line">⏰ <b>Replies:</b> 06:00 - 20:00, 7 days a week</p>
+    <a href="https://wa.me/27688289347?text=Hi%20MK%20Finds!%20I%20want%20to%20order" target="_blank" class="wa-beauty">
+      <span class="wa-icon">💬</span>
+      <span class="wa-text"><b>Chat on WhatsApp</b><small>068 828 9347 • Replies fast</small></span>
+      <span class="wa-arrow">→</span>
+    </a>
+    <a href="#shop" class="stock-btn outline" onclick="hideCard('contact')">Back to Shop</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="footer-logo">MK Finds<span>.</span></a>
+      <p>Affordable luxury, handpicked for you.<br>Perfume • Beauty • Accessories</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/27782836043" target="_blank" class="social wa">💬</a>
+        <a href="https://instagram.com/mkfinds.sa" target="_blank" class="social ig">📸</a>
+        <a href="https://tiktok.com/@mkfinds.sa" target="_blank" class="social tk">🎵</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <a href="#shop" onclick="setFilter('all')">All Products</a>
+      <a href="#shop" onclick="setFilter('perfume')">Perfume</a>
+      <a href="#shop" onclick="setFilter('beauty')">Beauty</a>
+      <a href="#shop" onclick="setFilter('accessories')">Accessories</a>
+    </div>
+    <div class="footer-col">
+      <h4>Help</h4>
+      <a href="#about-contact" onclick="showCard('about')">About Us</a>
+      <a href="#about-contact" onclick="showCard('contact')">Contact</a>
+      <a href="#track">Track Order</a>
+      <a href="https://wa.me/27688289347" target="_blank">Chat on WhatsApp</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <p>📱 068 828 9347</p>
+      <p>📸 @mkfinds.sa</p>
+      <p>🚚 Pickup OR Courier</p>
+      <p>⏰ 06:00 - 20:00, 7 Days</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 MK Finds. All rights reserved.</p>
+    <p>Built by <a href="https://s232175012.github.io/Portfolio/" target="_blank" class="teocode">TeoCode</a></p>
+  </div>
+</footer>
+<script type="module" src="scripts/javascript.js"></script>
+</body>
+</html>
